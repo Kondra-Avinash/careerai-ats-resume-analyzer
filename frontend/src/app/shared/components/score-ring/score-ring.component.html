@@ -1,0 +1,7 @@
+<div class="ring ring--{{ size }}" [ngStyle]="ringStyle">
+  <div class="ring__inner">
+    <span class="ring__value">{{ animatedScore() }}</span>
+    <span class="ring__max" *ngIf="size !== 'sm'">/ 100</span>
+  </div>
+</div>
+<span class="ring__label" *ngIf="label">{{ label }}</span>

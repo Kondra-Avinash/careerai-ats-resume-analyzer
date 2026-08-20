@@ -1,0 +1,35 @@
+Job Title: Senior Java Developer
+
+Company: Fictional Tech Co.
+Location: Remote (US)
+
+About the role:
+We are looking for a Senior Java Developer to join our platform team and help
+us build and scale backend services that power our core product.
+
+Requirements:
+- 5+ years of professional software development experience
+- Strong experience with Java and Spring Boot
+- Experience building and consuming REST APIs
+- Solid understanding of SQL and relational databases
+- Experience with Docker and containerized deployments
+- Familiarity with Kubernetes for orchestration
+- Experience with AWS (EC2, S3) or another major cloud provider
+- Comfortable using Git for version control in a team environment
+
+Preferred:
+- Experience with Apache Kafka or another message queue
+- Familiarity with Angular or another modern frontend framework
+- Experience mentoring junior engineers
+
+What you'll do:
+- Design, build, and maintain backend services in Java and Spring Boot
+- Work closely with the frontend team to define and consume REST APIs
+- Participate in code reviews and help maintain engineering best practices
+- Help troubleshoot and resolve production issues
+- Contribute to architectural decisions as the platform scales
+
+This is a fictional job description created for testing the AI ATS Resume
+Analyzer sample data. It intentionally includes both skills the sample
+resume has (Java, Spring Boot, SQL, REST APIs, Git) and skills it is missing
+(Docker, Kubernetes, AWS, Kafka) to demonstrate matched vs. missing results.

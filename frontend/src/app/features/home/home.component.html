@@ -1,0 +1,78 @@
+<section class="hero">
+  <div class="container hero__row">
+    <div class="hero__copy">
+      <span class="eyebrow">AI-powered · Free ATS check</span>
+      <h1>AI ATS Resume Analyzer</h1>
+      <p class="hero__subtitle">See how well your resume matches the job before you apply.</p>
+      <p class="hero__explain">
+        Upload your resume, paste the job description, and get an instant ATS-style analysis --
+        keyword gaps, skills match, formatting checks, and specific ways to improve.
+      </p>
+      <div class="hero__actions">
+        <a routerLink="/analyze" class="btn btn-primary">Analyze My Resume</a>
+        <a routerLink="/" fragment="how-it-works" class="btn btn-secondary">See how it works</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__visual-card card">
+        <app-score-ring [score]="82" size="lg" />
+        <div class="hero__visual-rows">
+          <div class="hero__visual-row"><span>Skills match</span><b>88%</b></div>
+          <div class="hero__visual-row"><span>Keyword match</span><b>76%</b></div>
+          <div class="hero__visual-row"><span>Experience</span><b>91%</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <h2>How it works</h2>
+    <div class="how-it-works__grid">
+      <div class="step" *ngFor="let step of steps; let i = index">
+        <div class="step__number">{{ i + 1 }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-ad-placeholder [minHeight]="90"></app-ad-placeholder>
+
+<section class="features" id="features">
+  <div class="container">
+    <h2>Everything you need to check your fit</h2>
+    <div class="features__grid">
+      <div class="feature card" *ngFor="let feature of features">
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="about">
+  <div class="container privacy__row">
+    <div>
+      <span class="eyebrow">Privacy</span>
+      <h2>Handled carefully, not carelessly</h2>
+      <p>
+        Your resume is sent to our server only to extract text and run the analysis you requested.
+        Uploaded files are processed in temporary storage and deleted after your analysis completes --
+        we don't build a permanent file archive in this version of the product. Resume and job
+        description contents are never written to application logs.
+      </p>
+      <p>
+        We don't claim your file is never stored anywhere, ever, under any circumstance --
+        infrastructure-level backups and short-lived request logs used for debugging are outside
+        this guarantee. If that matters for your situation, please review our data handling
+        before uploading sensitive documents.
+      </p>
+    </div>
+  </div>
+</section>
+
+<app-ad-placeholder [minHeight]="90"></app-ad-placeholder>

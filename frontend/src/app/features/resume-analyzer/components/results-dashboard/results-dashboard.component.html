@@ -1,0 +1,172 @@
+<section class="results">
+
+  <!-- Score header -->
+  <div class="score-header card">
+    <div class="score-header__ring">
+      <app-score-ring [score]="result.scores.overallScore" size="lg" />
+      <p class="score-header__title">Your ATS Score</p>
+    </div>
+    <div class="score-header__breakdown">
+      <div class="breakdown-row" *ngFor="let row of breakdown">
+        <span class="breakdown-row__label">{{ row.label }}</span>
+        <div class="breakdown-row__bar">
+          <div class="breakdown-row__fill" [style.width.%]="row.value"></div>
+        </div>
+        <span class="breakdown-row__value">{{ row.value }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="score-disclaimer">{{ result.scoreDisclaimer }}</p>
+
+  <!-- AI summary -->
+  <div class="card summary-card" *ngIf="result.aiAvailable && result.aiSummary">
+    <span class="eyebrow">Summary</span>
+    <p class="summary-card__text">{{ result.aiSummary }}</p>
+  </div>
+  <div class="card summary-card summary-card--muted" *ngIf="!result.aiAvailable">
+    <span class="eyebrow">Summary</span>
+    <p class="summary-card__text">
+      AI-generated commentary isn't available right now, but the full deterministic ATS analysis
+      below is complete and unaffected.
+    </p>
+  </div>
+
+  <!-- Strengths / weaknesses -->
+  <div class="two-col" *ngIf="result.aiStrengths.length || result.aiWeaknesses.length">
+    <div class="card list-card" *ngIf="result.aiStrengths.length">
+      <h3>Resume Strengths</h3>
+      <ul>
+        <li *ngFor="let s of result.aiStrengths">{{ s }}</li>
+      </ul>
+    </div>
+    <div class="card list-card" *ngIf="result.aiWeaknesses.length">
+      <h3>Areas to Improve</h3>
+      <ul>
+        <li *ngFor="let w of result.aiWeaknesses">{{ w }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="two-col">
+    <div class="card list-card">
+      <h3>&#10003; Skills Found</h3>
+      <div class="badges">
+        <span class="badge badge-matched" *ngFor="let s of result.matchedSkills">{{ s.name }}</span>
+        <span class="empty-note" *ngIf="!result.matchedSkills.length">No required or preferred skills were matched.</span>
+      </div>
+    </div>
+    <div class="card list-card">
+      <h3>! Skills Missing</h3>
+      <div class="badges">
+        <span
+          class="badge"
+          *ngFor="let s of result.missingSkills"
+          [class.badge-missing]="s.importance === 'REQUIRED'"
+          [class.badge-preferred]="s.importance === 'PREFERRED'"
+        >
+          {{ s.name }}
+          <small>{{ s.importance === 'REQUIRED' ? 'required' : 'preferred' }}</small>
+        </span>
+        <span class="empty-note" *ngIf="!result.missingSkills.length">No missing skills detected. Nice work.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keywords -->
+  <div class="card list-card">
+    <div class="list-card__header">
+      <h3>Keyword Analysis</h3>
+      <span class="badge">{{ result.scores.keywordMatch }}% match</span>
+    </div>
+    <div class="two-col two-col--tight">
+      <div>
+        <p class="list-card__subhead">Keywords Found</p>
+        <div class="badges">
+          <span class="badge badge-matched" *ngFor="let k of result.matchedKeywords.slice(0, 30)">{{ k }}</span>
+        </div>
+      </div>
+      <div>
+        <p class="list-card__subhead">Keywords Missing</p>
+        <div class="badges">
+          <span class="badge badge-missing" *ngFor="let k of result.missingKeywords.slice(0, 30)">{{ k }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-ad-placeholder [minHeight]="90"></app-ad-placeholder>
+
+  <!-- Recommendations -->
+  <div class="card list-card" *ngIf="sortedRecommendations.length">
+    <h3>Resume Improvement Recommendations</h3>
+    <div class="recommendation" *ngFor="let rec of sortedRecommendations">
+      <span
+        class="recommendation__priority"
+        [class.recommendation__priority--high]="rec.priority === 'High'"
+        [class.recommendation__priority--medium]="rec.priority === 'Medium'"
+        [class.recommendation__priority--low]="rec.priority === 'Low'"
+      >
+        {{ rec.priority }}
+      </span>
+      <div class="recommendation__body">
+        <p class="recommendation__issue">{{ rec.issue }}</p>
+        <p class="recommendation__text">{{ rec.recommendation }}</p>
+        <p class="recommendation__example" *ngIf="rec.example">"{{ rec.example }}"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formatting issues -->
+  <div class="card list-card" *ngIf="result.formattingIssues.length || result.structureIssues.length">
+    <h3>ATS Formatting &amp; Structure</h3>
+    <ul class="issue-list">
+      <li *ngFor="let issue of result.formattingIssues">
+        <span class="issue-list__tag" [class.issue-list__tag--potential]="!issue.certain">
+          {{ issue.certain ? issue.severity : 'Potential' }}
+        </span>
+        {{ issue.issue }}
+      </li>
+      <li *ngFor="let issue of result.structureIssues">
+        <span class="issue-list__tag">Structure</span>
+        {{ issue }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Job description summary -->
+  <div class="card list-card">
+    <h3>Job Description Summary</h3>
+    <dl class="jd-summary">
+      <dt>Target Role</dt>
+      <dd>{{ result.jobDescriptionSummary.targetRole }}</dd>
+
+      <dt>Experience Requirement</dt>
+      <dd>{{ result.jobDescriptionSummary.experienceRequirement }}</dd>
+
+      <dt>Required Skills</dt>
+      <dd>
+        <span class="badge badge-missing" *ngFor="let s of result.jobDescriptionSummary.requiredSkills">{{ s }}</span>
+        <span class="empty-note" *ngIf="!result.jobDescriptionSummary.requiredSkills.length">None clearly identified.</span>
+      </dd>
+
+      <dt>Preferred Skills</dt>
+      <dd>
+        <span class="badge badge-preferred" *ngFor="let s of result.jobDescriptionSummary.preferredSkills">{{ s }}</span>
+        <span class="empty-note" *ngIf="!result.jobDescriptionSummary.preferredSkills.length">None clearly identified.</span>
+      </dd>
+
+      <dt>Key Responsibilities</dt>
+      <dd>
+        <ul>
+          <li *ngFor="let r of result.jobDescriptionSummary.keyResponsibilities">{{ r }}</li>
+        </ul>
+        <span class="empty-note" *ngIf="!result.jobDescriptionSummary.keyResponsibilities.length">None clearly identified.</span>
+      </dd>
+    </dl>
+  </div>
+
+  <p class="jd-title-guidance">{{ result.jobTitleGuidance }}</p>
+
+</section>

@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  application:
+    name: ats-resume-analyzer
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  upload:
+    max-file-size-bytes: 5242880
+    allowed-extensions: pdf,docx
+  ai:
+    enabled: ${AI_ENABLED:true}
+    provider: openai
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:gpt-4o-mini}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1/chat/completions}
+      timeout-seconds: ${OPENAI_TIMEOUT_SECONDS:20}
+
+logging:
+  level:
+    root: INFO
+    com.careerai.atsanalyzer: INFO

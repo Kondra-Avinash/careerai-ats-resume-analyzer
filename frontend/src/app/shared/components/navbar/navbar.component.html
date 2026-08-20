@@ -1,0 +1,21 @@
+<header class="nav" [class.nav--scrolled]="isScrolled">
+  <div class="container nav__row">
+    <a routerLink="/" class="nav__logo">
+      <span class="nav__logo-mark" aria-hidden="true"></span>
+      CareerAI
+    </a>
+
+    <nav class="nav__links" [class.nav__links--open]="isMenuOpen">
+      <a routerLink="/analyze">Resume Analyzer</a>
+      <a routerLink="/" fragment="how-it-works">How It Works</a>
+      <a routerLink="/" fragment="about">About</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a routerLink="/analyze" class="btn btn-primary nav__cta">Analyze Resume</a>
+      <button class="nav__burger" (click)="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

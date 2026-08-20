@@ -1,0 +1,19 @@
+<label class="jd__label" for="job-description">Paste the Job Description</label>
+<textarea
+  id="job-description"
+  class="jd__textarea"
+  [class.jd__textarea--error]="touched && (isEmpty || isTooShort)"
+  rows="10"
+  placeholder="Paste the complete job description here..."
+  [ngModel]="value"
+  (ngModelChange)="onInput($event)"
+  (blur)="onBlur()"
+></textarea>
+
+<div class="jd__meta">
+  <span class="jd__count" [class.jd__count--low]="isTooShort">{{ value.length }} characters</span>
+  <span class="jd__error" *ngIf="touched && isEmpty">Please paste the job description before analyzing.</span>
+  <span class="jd__error" *ngIf="touched && isTooShort">
+    The job description looks too short (minimum {{ minLength }} characters). Please paste the full posting.
+  </span>
+</div>

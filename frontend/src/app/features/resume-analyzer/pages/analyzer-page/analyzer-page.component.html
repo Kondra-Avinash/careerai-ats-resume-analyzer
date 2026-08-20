@@ -1,0 +1,49 @@
+<section class="analyzer container">
+
+  <ng-container *ngIf="state !== 'results'">
+    <header class="analyzer__header">
+      <span class="eyebrow">Resume Analyzer</span>
+      <h1>Analyze your resume against a job</h1>
+      <p>Upload your resume and paste the job description below. Nothing is submitted until you click Analyze.</p>
+    </header>
+
+    <div class="analyzer__grid">
+      <div class="analyzer__col">
+        <h2 class="analyzer__col-title">1. Your Resume</h2>
+        <app-resume-upload (fileSelected)="onFileSelected($event)"></app-resume-upload>
+      </div>
+      <div class="analyzer__col">
+        <h2 class="analyzer__col-title">2. Job Description</h2>
+        <app-job-description-input
+          [value]="jobDescription"
+          (valueChange)="onJobDescriptionChange($event)"
+        ></app-job-description-input>
+      </div>
+    </div>
+
+    <p class="analyzer__error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+    <div class="analyzer__actions">
+      <button
+        type="button"
+        class="btn btn-primary analyzer__submit"
+        [disabled]="state === 'loading' || !resumeFile || jobDescription.trim().length < 50"
+        (click)="analyze()"
+      >
+        <span *ngIf="state !== 'loading'">Analyze Resume</span>
+        <span *ngIf="state === 'loading'" class="analyzer__spinner-row">
+          <span class="analyzer__spinner" aria-hidden="true"></span>
+          Analyzing...
+        </span>
+      </button>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="state === 'results' && result">
+    <div class="analyzer__results-header">
+      <button type="button" class="btn btn-secondary" (click)="startOver()">&larr; Analyze another resume</button>
+    </div>
+    <app-results-dashboard [result]="result"></app-results-dashboard>
+  </ng-container>
+
+</section>

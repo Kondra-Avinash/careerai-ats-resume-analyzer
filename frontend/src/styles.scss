@@ -1,0 +1,150 @@
+/* ---------------------------------------------------------------
+   CareerAI design tokens
+   Palette:  bg #F7F8FA · surface #FFFFFF · ink #12172B · ink-soft #4B5468
+             primary #2B5FE2 (trust/clarity) · accent #12B76A (match/pass)
+             warn #F59E0B (attention) · danger #E4572E (gap)
+   Type:     Sora (display) · Inter (body) · JetBrains Mono (scores/tags)
+   Signature: the ATS "dial" -- conic-gradient rings used for every score
+--------------------------------------------------------------- */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-alt: #eef1f6;
+  --ink: #12172b;
+  --ink-soft: #4b5468;
+  --ink-faint: #8791a6;
+  --border: #e4e7ec;
+
+  --primary: #2b5fe2;
+  --primary-dark: #1c3fa8;
+  --primary-tint: #eaf0ff;
+
+  --accent: #12b76a;
+  --accent-tint: #e6f9ef;
+
+  --warn: #f59e0b;
+  --warn-tint: #fef3e2;
+
+  --danger: #e4572e;
+  --danger-tint: #fdece6;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 1px 2px rgba(18, 23, 43, 0.06);
+  --shadow-md: 0 8px 24px rgba(18, 23, 43, 0.08);
+  --shadow-lg: 0 16px 40px rgba(18, 23, 43, 0.12);
+
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(43, 95, 226, 0.28);
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.btn-secondary:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.badge-matched { background: var(--accent-tint); color: #0a7a49; border-color: rgba(18,183,106,0.25); }
+.badge-missing { background: var(--danger-tint); color: #b5401f; border-color: rgba(228,87,46,0.2); }
+.badge-preferred { background: var(--warn-tint); color: #a16207; border-color: rgba(245,158,11,0.25); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+::selection { background: var(--primary-tint); color: var(--primary-dark); }

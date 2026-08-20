@@ -1,0 +1,36 @@
+<div
+  class="dropzone"
+  [class.dropzone--over]="isDragOver"
+  [class.dropzone--filled]="file"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+>
+  <ng-container *ngIf="!file">
+    <input
+      type="file"
+      id="resume-file-input"
+      class="dropzone__input"
+      accept=".pdf,.docx"
+      (change)="onFileInputChange($event)"
+    />
+    <label for="resume-file-input" class="dropzone__label">
+      <div class="dropzone__icon" aria-hidden="true">&#8593;</div>
+      <p class="dropzone__title">Drag &amp; drop your resume here</p>
+      <p class="dropzone__hint">or click to browse &middot; PDF or DOCX &middot; up to 5 MB</p>
+    </label>
+  </ng-container>
+
+  <div class="dropzone__file" *ngIf="file">
+    <div class="dropzone__file-icon">{{ extensionOf(file.name) }}</div>
+    <div class="dropzone__file-meta">
+      <p class="dropzone__file-name">{{ file.name }}</p>
+      <p class="dropzone__file-size">{{ formatSize(file.size) }}</p>
+    </div>
+    <button type="button" class="dropzone__remove" (click)="removeFile()" aria-label="Remove file">
+      &times;
+    </button>
+  </div>
+</div>
+
+<p class="dropzone__error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
